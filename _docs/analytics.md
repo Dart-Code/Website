@@ -8,7 +8,7 @@ These analytics are separate to analytics sent by VS Code itself (to Microsoft) 
 
 You can see all analytics sent by the extension (along with others) in the Telemetry output pane (see [VS Code docs](https://code.visualstudio.com/docs/getstarted/telemetry#_output-channel-for-telemetry-events)).
 
-This information is also available in [telemetry.json](https://github.com/Dart-Code/Dart-Code/blob/master/telemetry.json) in the extension, which can be extracted for all extensions from VS Code using the `code --telemetry` command (see [VS Code docs](https://code.visualstudio.com/docs/getstarted/telemetry#_viewing-all-telemetry-events)).
+This information is also available in [telemetry.json](https://github.com/Dart-Code/Dart-Code/blob/master/extensions/dart/telemetry.json) in the extension, which can be extracted for all extensions from VS Code using the `code --telemetry` command (see [VS Code docs](https://code.visualstudio.com/docs/getstarted/telemetry#_viewing-all-telemetry-events)).
 
 # Opting Out
 

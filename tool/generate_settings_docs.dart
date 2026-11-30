@@ -16,7 +16,7 @@ const colorsDescription =
 main() {
   Directory.current = path.dirname(Platform.script.toFilePath());
 
-  final packageFile = File('../../Dart-Code/package.json');
+  final packageFile = File('../../Dart-Code/extensions/dart/package.json');
 
   final settingsDocFilePath =
       path.normalize(path.absolute('../_docs/settings.md'));

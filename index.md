@@ -45,7 +45,7 @@ If you have any problems with the links above you can also find the [Dart extens
 - [Prompts to get packages when out of date](/docs/settings/#dartprompttogetpackages)
 - Syntax highlighting
 - Code completion
-- [Snippets](https://github.com/Dart-Code/Dart-Code/tree/master/snippets)
+- [Snippets](https://github.com/Dart-Code/Dart-Code/tree/master/extensions/dart/snippets)
 - Realtime errors/warnings/TODOs
 - Documentation in hovers/tooltips
 - Go to Definition
