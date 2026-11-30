@@ -5,7 +5,7 @@ import 'package:path/path.dart';
 main() {
   Directory.current = dirname(Platform.script.toFilePath());
 
-  final packageFile = File('../../Dart-Code/package.json');
+  final packageFile = File('../../Dart-Code/extensions/dart/package.json');
   final packageManifest = jsonDecode(packageFile.readAsStringSync());
   final configs = (packageManifest['contributes']['configuration'] as List)
       .cast<Map<String, dynamic>>();

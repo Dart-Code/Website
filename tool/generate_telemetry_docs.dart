@@ -6,7 +6,7 @@ import 'package:path/path.dart';
 main() {
   Directory.current = dirname(Platform.script.toFilePath());
 
-  final telemetryFile = File('../../Dart-Code/telemetry.json');
+  final telemetryFile = File('../../Dart-Code/extensions/dart/telemetry.json');
   final telemetryData = jsonDecode(telemetryFile.readAsStringSync());
   final events = telemetryData['events'] as Map<String, Object?>;
   final commonProperties =
