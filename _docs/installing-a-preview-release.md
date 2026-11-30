@@ -17,6 +17,6 @@ If there has not been a pre-release extension that includes the change you'd lik
 1. If you also use Flutter, repeat the **Extensions: Install from VSIX** command for `flutter-<version>.vsix`
 1. Click the **Reload** button on the VS Code notification that appears
 
-If you receive a message about the Flutter extension depending on the Dart extension, you may need to first uninstall the Flutter extension, install `dart-code-<version>.vsix` using the steps above, and then install `flutter-<version>.vsix` (or re-install the Flutter extension from the VS Code Marketplace).
+If you receive a message about the Flutter extension depending on the Dart extension, you may need to first uninstall the Flutter extension and then follow the steps above (or re-install the Flutter extension from the VS Code Marketplace after installing `dart-code-<version>.vsix`).
 
 **Note:** VS Code will still automatically update locally-installed extensions so once the marketplace contains a version that is *newer* than the one you installed, it may upgrade you. This is normally the desired behavior (you'll be moved back to the stable version of what you were previewing once it is released) but it's worth noting in case you explicitly install an older version and find VS Code reverted you to the (newer) stable version.
