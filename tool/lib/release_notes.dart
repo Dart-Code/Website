@@ -311,6 +311,23 @@ String formatReleaseNoteBullet(
   return '- $links: $contributorPrefix$formattedTitle';
 }
 
+/// Parses a version milestone [title] such as `v3.150.0` (or `v3.150`) into
+/// its `major`, `minor`, and `majorMinor` components.
+///
+/// Throws if [title] is not a supported version milestone format.
+({String major, String minor, String majorMinor}) parseMilestoneVersion(
+  String title,
+) {
+  final match = RegExp(r'^v(\d+)\.(\d+)(?:\.(\d+))?$').firstMatch(title);
+  if (match == null) {
+    throw 'Unsupported milestone "$title": release notes require a version '
+        'milestone matching v<major>.<minor>[.<patch>] (for example, v3.150.0).';
+  }
+  final major = match.group(1)!;
+  final minor = match.group(2)!;
+  return (major: major, minor: minor, majorMinor: '$major.$minor');
+}
+
 /// Renders the complete release notes markdown document for [milestone] and
 /// [entries] dated [date].
 String renderReleaseNotes({
@@ -319,15 +336,14 @@ String renderReleaseNotes({
   required DateTime date,
   required String repoFullName,
 }) {
-  final versionSegments = milestone.title.replaceAll('v', '').split('.');
-  final majorMinorVersion = versionSegments.take(2).join('.');
+  final version = parseMilestoneVersion(milestone.title);
   final output = StringBuffer();
 
   output.writeln('---');
-  output.writeln('title: v$majorMinorVersion');
+  output.writeln('title: v${version.majorMinor}');
   output.writeln('sort_order: '
-      'v${versionSegments[0].padLeft(4, '0')}'
-      '_${versionSegments[1].padLeft(4, '0')}');
+      'v${version.major.padLeft(4, '0')}'
+      '_${version.minor.padLeft(4, '0')}');
   output.writeln('excerpt: "..."');
   output.writeln('---');
   output.writeln('');
