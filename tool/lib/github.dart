@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:http/http.dart' as http;
 
+/// GraphQL query fetching open milestones (number, title, and completion
+/// percentage) for a repository.
 const _openMilestonesQuery = r'''
 query($owner: String!, $name: String!) {
   repository(owner: $owner, name: $name) {
@@ -18,6 +20,7 @@ query($owner: String!, $name: String!) {
 }
 ''';
 
+/// GraphQL query searching open and closed milestones by title substring.
 const _searchMilestonesQuery = r'''
 query($owner: String!, $name: String!, $query: String!) {
   repository(owner: $owner, name: $name) {
@@ -32,6 +35,8 @@ query($owner: String!, $name: String!, $query: String!) {
 }
 ''';
 
+/// GraphQL query fetching a page of closed issues in a milestone along with
+/// their labels and merged closing PR references.
 const _milestoneIssuesQuery = r'''
 query($owner: String!, $name: String!, $milestoneNumber: Int!, $cursor: String) {
   repository(owner: $owner, name: $name) {
@@ -69,6 +74,8 @@ query($owner: String!, $name: String!, $milestoneNumber: Int!, $cursor: String) 
 }
 ''';
 
+/// GraphQL query fetching a page of merged pull requests in a milestone along
+/// with their authors, labels, and closing issue references.
 const _milestonePullRequestsQuery = r'''
 query($owner: String!, $name: String!, $milestoneNumber: Int!, $cursor: String) {
   repository(owner: $owner, name: $name) {
