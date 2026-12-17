@@ -62,8 +62,8 @@ Future<void> main(List<String> args) async {
 }
 
 File _getOutputFile(String milestoneTitle) {
-  final majorMinorVersion =
-      milestoneTitle.replaceAll('v', '').split('.').take(2).join('.');
-  final relativePath = path.join('..', '_releases', 'v$majorMinorVersion.md');
+  final version = parseMilestoneVersion(milestoneTitle);
+  final relativePath =
+      path.join('..', '_releases', 'v${version.majorMinor}.md');
   return File(path.normalize(path.absolute(relativePath)));
 }
